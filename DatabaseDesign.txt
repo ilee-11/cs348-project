@@ -1,0 +1,44 @@
+CREATE TABLE `RestaurantReviewer`.`Reviews` (
+  `ReviewId` INT NOT NULL AUTO_INCREMENT,
+  `RestaurantId` INT NOT NULL, (foreign key)
+  `UserId` INT NOT NULL, (foreign key)
+  `Rating` INT NULL,
+  `Date` DATE NULL,
+  `SpentPerPerson` DECIMAL(10,2) NULL,
+  PRIMARY KEY (`ReviewId`));
+
+Foreign keys:
+- RestaurantId points to Restaurants.RestaurantId
+- UserId points to Users.UserId
+
+
+////
+
+
+CREATE TABLE `RestaurantReviewer`.`Restaurants` (
+  `RestaurantId` INT NOT NULL AUTO_INCREMENT,
+  `Name` VARCHAR(45) NOT NULL,
+  `PriceLevel` INT NULL COMMENT '1 to 5, portraying $ to $$$$$',
+  `CuisineId` INT NULL, (foreign key)
+  PRIMARY KEY (`RestaurantId`));
+
+Foreign keys:
+- CuisineId points to Cuisines.CuisineId
+
+
+////
+
+
+CREATE TABLE `RestaurantReviewer`.`Users` (
+  `UserId` INT NOT NULL AUTO_INCREMENT,
+  `Username` VARCHAR(45) NOT NULL,
+  PRIMARY KEY (`RestaurantId`));
+
+
+////
+
+
+CREATE TABLE `RestaurantReviewer`.`Cuisines` (
+  `CuisineId` INT NOT NULL AUTO_INCREMENT,
+  `Name` VARCHAR(45) NOT NULL,
+  PRIMARY KEY (`CuisineId`));
